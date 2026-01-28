@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Chó Cảnh - Pet House</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: white;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #C44569 0%, #5f0a87 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .header p {
+            margin: 10px 0 0;
+            font-style: italic;
+            opacity: 0.95;
+        }
+
+        .nav {
+            background: #fff;
+            padding: 15px;
+            text-align: center;
+            border-bottom: 2px solid #C44569;
+        }
+
+        .nav a {
+            display: inline-block;
+            margin: 0 15px;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 5px;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .nav a:hover {
+            background: #f0f0f0;
+            color: #C44569;
+        }
+
+        .nav a.active {
+            background: #C44569;
+            color: white;
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(135deg, #FFB6D9 0%, #C44569 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 50px;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-content h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .card-content p {
+            margin: 8px 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .card-info {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            overflow-y: auto;
+            font-size: 12px;
+            line-height: 1.6;
+            z-index: 10;
+        }
+
+        .card-info.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-info div {
+            margin: 8px 0;
+            text-align: center;
+        }
+
+        .card-info strong {
+            color: #FFB6D9;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 200;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            animation: slideUp 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #C44569;
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: #333;
+            font-size: 28px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: #666;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: #C44569;
+        }
+
+        .modal-body {
+            color: #333;
+        }
+
+        .modal-body div {
+            margin: 15px 0;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+
+        .modal-body strong {
+            color: #C44569;
+            display: inline-block;
+            min-width: 120px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🐕 DANH SÁCH CHÓ CẢNH 🐕</h1>
+        <p>Những chú chó cao quý, khỏe mạnh, thuần chủng</p>
+    </div>
+
+    <div class="nav">
+        <a href="index.html">🏠 Trang Chủ</a>
+        <a href="meo.html">🐱 Mèo</a>
+        <a href="cho.html" class="active">🐕 Chó</a>
+        <a href="phukien.html">🎾 Phụ Kiện</a>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-img">🐕</div>
+            <div class="card-content">
+                <h3>Poodle</h3>
+                <p><strong>Giá:</strong> 8-12 triệu</p>
+                <p>Thông minh, vui nhộn</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Nguồn gốc:</strong> Pháp</div>
+                <div><strong>Kích cỡ:</strong> Nhỏ - Vừa</div>
+                <div><strong>Tuổi thọ:</strong> 12-15 năm</div>
+                <div><strong>Tính cách:</strong> Thông minh, vui vẻ</div>
+                <div><strong>Thức ăn:</strong> Thịt gà, cá</div>
+                <div><strong>Giá:</strong> 8-12 triệu</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🐾</div>
+            <div class="card-content">
+                <h3>Husky</h3>
+                <p><strong>Giá:</strong> 10-15 triệu</p>
+                <p>Đẹp, năng động, trung thành</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Nguồn gốc:</strong> Siberia</div>
+                <div><strong>Kích cỡ:</strong> Lớn</div>
+                <div><strong>Tuổi thọ:</strong> 12-14 năm</div>
+                <div><strong>Tính cách:</strong> Năng động, trung thành</div>
+                <div><strong>Thức ăn:</strong> Thịt nạc, cá béo</div>
+                <div><strong>Giá:</strong> 10-15 triệu</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🐕</div>
+            <div class="card-content">
+                <h3>Labrador</h3>
+                <p><strong>Giá:</strong> 8-12 triệu</p>
+                <p>Thân thiện, dễ huấn luyện</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Nguồn gốc:</strong> Canada</div>
+                <div><strong>Kích cỡ:</strong> Lớn</div>
+                <div><strong>Tuổi thọ:</strong> 10-12 năm</div>
+                <div><strong>Tính cách:</strong> Thân thiện, trung thành</div>
+                <div><strong>Thức ăn:</strong> Thịt gà, cá, rau</div>
+                <div><strong>Giá:</strong> 8-12 triệu</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🐕</div>
+            <div class="card-content">
+                <h3>Golden Retriever</h3>
+                <p><strong>Giá:</strong> 10-15 triệu</p>
+                <p>Đẹp, thông minh, dịu dàng</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Nguồn gốc:</strong> Scotland</div>
+                <div><strong>Kích cỡ:</strong> Lớn</div>
+                <div><strong>Tuổi thọ:</strong> 10-12 năm</div>
+                <div><strong>Tính cách:</strong> Dịu dàng, thông minh</div>
+                <div><strong>Thức ăn:</strong> Thịt gà, cá, yến mạch</div>
+                <div><strong>Giá:</strong> 10-15 triệu</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🐕</div>
+            <div class="card-content">
+                <h3>German Shepherd</h3>
+                <p><strong>Giá:</strong> 10-16 triệu</p>
+                <p>Thông minh, trung thành, bảo vệ</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Nguồn gốc:</strong> Đức</div>
+                <div><strong>Kích cỡ:</strong> Lớn</div>
+                <div><strong>Tuổi thọ:</strong> 9-13 năm</div>
+                <div><strong>Tính cách:</strong> Thông minh, trung thành</div>
+                <div><strong>Thức ăn:</strong> Thịt nạc, cá, rau</div>
+                <div><strong>Giá:</strong> 10-16 triệu</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🐕</div>
+            <div class="card-content">
+                <h3>Bulldog Pháp</h3>
+                <p><strong>Giá:</strong> 15-20 triệu</p>
+                <p>Dễ thương, trung thành, hiền lành</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Nguồn gốc:</strong> Pháp</div>
+                <div><strong>Kích cỡ:</strong> Nhỏ</div>
+                <div><strong>Tuổi thọ:</strong> 10-12 năm</div>
+                <div><strong>Tính cách:</strong> Hiền lành, trung thành</div>
+                <div><strong>Thức ăn:</strong> Thịt gà, cá, rau</div>
+                <div><strong>Giá:</strong> 15-20 triệu</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🐕</div>
+            <div class="card-content">
+                <h3>Corgi</h3>
+                <p><strong>Giá:</strong> 12-18 triệu</p>
+                <p>Dễ thương, trí tuệ cao, vui nhộn</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Nguồn gốc:</strong> Xứ Wales</div>
+                <div><strong>Kích cỡ:</strong> Nhỏ</div>
+                <div><strong>Tuổi thọ:</strong> 12-13 năm</div>
+                <div><strong>Tính cách:</strong> Vui nhộn, trung thành</div>
+                <div><strong>Thức ăn:</strong> Thịt gà, cá</div>
+                <div><strong>Giá:</strong> 12-18 triệu</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🐕</div>
+            <div class="card-content">
+                <h3>Shiba Inu</h3>
+                <p><strong>Giá:</strong> 15-20 triệu</p>
+                <p>Độc lập, tự chủ, dũng cảm</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Nguồn gốc:</strong> Nhật Bản</div>
+                <div><strong>Kích cỡ:</strong> Vừa</div>
+                <div><strong>Tuổi thọ:</strong> 12-15 năm</div>
+                <div><strong>Tính cách:</strong> Độc lập, dũng cảm</div>
+                <div><strong>Thức ăn:</strong> Thịt gà, cá</div>
+                <div><strong>Giá:</strong> 15-20 triệu</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🐕</div>
+            <div class="card-content">
+                <h3>Dachshund</h3>
+                <p><strong>Giá:</strong> 10-15 triệu</p>
+                <p>Tò mò, vui nhộn, trung thành</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Nguồn gốc:</strong> Đức</div>
+                <div><strong>Kích cỡ:</strong> Nhỏ</div>
+                <div><strong>Tuổi thọ:</strong> 12-16 năm</div>
+                <div><strong>Tính cách:</strong> Tò mò, vui nhộn</div>
+                <div><strong>Thức ăn:</strong> Thịt gà, cá</div>
+                <div><strong>Giá:</strong> 10-15 triệu</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🐕</div>
+            <div class="card-content">
+                <h3>Beagle</h3>
+                <p><strong>Giá:</strong> 8-12 triệu</p>
+                <p>Tinh nhanh, vui vẻ, thích mùi</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Nguồn gốc:</strong> Anh</div>
+                <div><strong>Kích cỡ:</strong> Nhỏ - Vừa</div>
+                <div><strong>Tuổi thọ:</strong> 10-15 năm</div>
+                <div><strong>Tính cách:</strong> Vui nhộn, tinh nhanh</div>
+                <div><strong>Thức ăn:</strong> Thịt gà, cá, rau</div>
+                <div><strong>Giá:</strong> 8-12 triệu</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🐕</div>
+            <div class="card-content">
+                <h3>Chow Chow</h3>
+                <p><strong>Giá:</strong> 15-20 triệu</p>
+                <p>Độc lập, can trường, lưu ý</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Nguồn gốc:</strong> Trung Quốc</div>
+                <div><strong>Kích cỡ:</strong> Vừa</div>
+                <div><strong>Tuổi thọ:</strong> 9-15 năm</div>
+                <div><strong>Tính cách:</strong> Độc lập, can trường</div>
+                <div><strong>Thức ăn:</strong> Thịt gà, cá, rau</div>
+                <div><strong>Giá:</strong> 15-20 triệu</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🐕</div>
+            <div class="card-content">
+                <h3>Pug</h3>
+                <p><strong>Giá:</strong> 10-15 triệu</p>
+                <p>Dễ thương, hiền lành, vui nhộn</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Nguồn gốc:</strong> Trung Quốc</div>
+                <div><strong>Kích cỡ:</strong> Nhỏ</div>
+                <div><strong>Tuổi thọ:</strong> 12-15 năm</div>
+                <div><strong>Tính cách:</strong> Hiền lành, vui nhộn</div>
+                <div><strong>Thức ăn:</strong> Thịt gà, cá</div>
+                <div><strong>Giá:</strong> 10-15 triệu</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Hiển Thị Thông Tin Chi Tiết -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Tiêu đề</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dữ liệu cho từng con chó
+        const petData = {
+            "poodle": {
+                title: "🐕 Poodle",
+                info: [
+                    { label: "Nguồn gốc", value: "Pháp" },
+                    { label: "Kích cỡ", value: "Nhỏ - Vừa" },
+                    { label: "Tuổi thọ", value: "12-15 năm" },
+                    { label: "Tính cách", value: "Thông minh, vui vẻ" },
+                    { label: "Thức ăn", value: "Thịt gà, cá" },
+                    { label: "Giá", value: "8-12 triệu" }
+                ]
+            },
+            "husky": {
+                title: "🐕 Husky",
+                info: [
+                    { label: "Nguồn gốc", value: "Siberia" },
+                    { label: "Kích cỡ", value: "Lớn" },
+                    { label: "Tuổi thọ", value: "12-14 năm" },
+                    { label: "Tính cách", value: "Năng động, trung thành" },
+                    { label: "Thức ăn", value: "Thịt nạc, cá béo" },
+                    { label: "Giá", value: "10-15 triệu" }
+                ]
+            },
+            "labrador": {
+                title: "🐕 Labrador",
+                info: [
+                    { label: "Nguồn gốc", value: "Canada" },
+                    { label: "Kích cỡ", value: "Lớn" },
+                    { label: "Tuổi thọ", value: "10-12 năm" },
+                    { label: "Tính cách", value: "Thân thiện, trung thành" },
+                    { label: "Thức ăn", value: "Thịt gà, cá, rau" },
+                    { label: "Giá", value: "8-12 triệu" }
+                ]
+            },
+            "golden retriever": {
+                title: "🐕 Golden Retriever",
+                info: [
+                    { label: "Nguồn gốc", value: "Scotland" },
+                    { label: "Kích cỡ", value: "Lớn" },
+                    { label: "Tuổi thọ", value: "10-12 năm" },
+                    { label: "Tính cách", value: "Dịu dàng, thông minh" },
+                    { label: "Thức ăn", value: "Thịt gà, cá, yến mạch" },
+                    { label: "Giá", value: "10-15 triệu" }
+                ]
+            },
+            "german shepherd": {
+                title: "🐕 German Shepherd",
+                info: [
+                    { label: "Nguồn gốc", value: "Đức" },
+                    { label: "Kích cỡ", value: "Lớn" },
+                    { label: "Tuổi thọ", value: "9-13 năm" },
+                    { label: "Tính cách", value: "Thông minh, trung thành" },
+                    { label: "Thức ăn", value: "Thịt nạc, cá, rau" },
+                    { label: "Giá", value: "10-16 triệu" }
+                ]
+            },
+            "bulldog pháp": {
+                title: "🐕 Bulldog Pháp",
+                info: [
+                    { label: "Nguồn gốc", value: "Pháp" },
+                    { label: "Kích cỡ", value: "Nhỏ" },
+                    { label: "Tuổi thọ", value: "10-12 năm" },
+                    { label: "Tính cách", value: "Hiền lành, trung thành" },
+                    { label: "Thức ăn", value: "Thịt gà, cá, rau" },
+                    { label: "Giá", value: "15-20 triệu" }
+                ]
+            },
+            "corgi": {
+                title: "🐕 Corgi",
+                info: [
+                    { label: "Nguồn gốc", value: "Xứ Wales" },
+                    { label: "Kích cỡ", value: "Nhỏ" },
+                    { label: "Tuổi thọ", value: "12-13 năm" },
+                    { label: "Tính cách", value: "Vui nhộn, trung thành" },
+                    { label: "Thức ăn", value: "Thịt gà, cá" },
+                    { label: "Giá", value: "12-18 triệu" }
+                ]
+            },
+            "shiba inu": {
+                title: "🐕 Shiba Inu",
+                info: [
+                    { label: "Nguồn gốc", value: "Nhật Bản" },
+                    { label: "Kích cỡ", value: "Vừa" },
+                    { label: "Tuổi thọ", value: "12-15 năm" },
+                    { label: "Tính cách", value: "Độc lập, dũng cảm" },
+                    { label: "Thức ăn", value: "Thịt gà, cá" },
+                    { label: "Giá", value: "15-20 triệu" }
+                ]
+            },
+            "dachshund": {
+                title: "🐕 Dachshund",
+                info: [
+                    { label: "Nguồn gốc", value: "Đức" },
+                    { label: "Kích cỡ", value: "Nhỏ" },
+                    { label: "Tuổi thọ", value: "12-16 năm" },
+                    { label: "Tính cách", value: "Tò mò, vui nhộn" },
+                    { label: "Thức ăn", value: "Thịt gà, cá" },
+                    { label: "Giá", value: "10-15 triệu" }
+                ]
+            },
+            "beagle": {
+                title: "🐕 Beagle",
+                info: [
+                    { label: "Nguồn gốc", value: "Anh" },
+                    { label: "Kích cỡ", value: "Nhỏ - Vừa" },
+                    { label: "Tuổi thọ", value: "10-15 năm" },
+                    { label: "Tính cách", value: "Vui nhộn, tinh nhanh" },
+                    { label: "Thức ăn", value: "Thịt gà, cá, rau" },
+                    { label: "Giá", value: "8-12 triệu" }
+                ]
+            },
+            "chow chow": {
+                title: "🐕 Chow Chow",
+                info: [
+                    { label: "Nguồn gốc", value: "Trung Quốc" },
+                    { label: "Kích cỡ", value: "Vừa" },
+                    { label: "Tuổi thọ", value: "9-15 năm" },
+                    { label: "Tính cách", value: "Độc lập, can trường" },
+                    { label: "Thức ăn", value: "Thịt gà, cá, rau" },
+                    { label: "Giá", value: "15-20 triệu" }
+                ]
+            },
+            "pug": {
+                title: "🐕 Pug",
+                info: [
+                    { label: "Nguồn gốc", value: "Trung Quốc" },
+                    { label: "Kích cỡ", value: "Nhỏ" },
+                    { label: "Tuổi thọ", value: "12-15 năm" },
+                    { label: "Tính cách", value: "Hiền lành, vui nhộn" },
+                    { label: "Thức ăn", value: "Thịt gà, cá" },
+                    { label: "Giá", value: "10-15 triệu" }
+                ]
+            }
+        };
+
+        function openModal(petName) {
+            const data = petData[petName.toLowerCase()];
+            if (!data) return;
+
+            const modal = document.getElementById('infoModal');
+            const title = document.getElementById('modalTitle');
+            const body = document.getElementById('modalBody');
+
+            title.textContent = data.title;
+            body.innerHTML = data.info.map(item => 
+                `<div><strong>${item.label}:</strong> ${item.value}</div>`
+            ).join('');
+
+            modal.classList.add('show');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('infoModal');
+            modal.classList.remove('show');
+        }
+
+        // Đóng modal khi click bên ngoài
+        document.getElementById('infoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // Cập nhật sự kiện click cho các card
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                e.preventDefault();
+                const petName = this.querySelector('h3').textContent;
+                openModal(petName);
+            });
+        });
+    </script>
+</body>
+</html>

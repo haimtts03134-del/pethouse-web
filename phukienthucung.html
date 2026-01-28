@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Phụ Kiện Thú Cưng</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .header p {
+            font-size: 16px;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: 0.3s;
+            position: relative;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 150px;
+            background: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .card-content h3 {
+            margin: 0 0 10px 0;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .card-content p {
+            margin: 8px 0;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .card-info {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            overflow-y: auto;
+            font-size: 12px;
+            line-height: 1.6;
+            z-index: 10;
+        }
+
+        .card-info.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card-info div {
+            margin: 8px 0;
+            text-align: center;
+        }
+
+        .card-info strong {
+            color: #ffd700;
+        }
+
+        .price {
+            color: #ff6b6b;
+            font-weight: bold;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <a href="kk.html" class="back-btn">← Quay lại trang chủ</a>
+
+    <div class="header">
+        <h1>🎾 PHỤ KIỆN THÚ CƯNG 🎾</h1>
+        <p>Những đồ chơi chất lượng cao cho thú cưng của bạn</p>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-img">🎾</div>
+            <div class="card-content">
+                <h3>Chuột Phía Đuôi</h3>
+                <p><strong>Giá:</strong> 15,000đ</p>
+                <p>Kích thích bản năng săn mồi</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Đồ chơi chuột với đuôi lông</div>
+                <div><strong>Chất liệu:</strong> Vải linen, lông tự nhiên</div>
+                <div><strong>Phù hợp:</strong> Mèo mọi độ tuổi</div>
+                <div><strong>Lợi ích:</strong> Tập thể dục, giảm căng thẳng</div>
+                <div class="price">15,000đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🔮</div>
+            <div class="card-content">
+                <h3>Bóng Lấp Lánh</h3>
+                <p><strong>Giá:</strong> 10,000đ</p>
+                <p>Bóng chuyển động tự động</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Bóng lấp lánh có chuông bên trong</div>
+                <div><strong>Chất liệu:</strong> Nhựa TPR, lông bông</div>
+                <div><strong>Phù hợp:</strong> Mèo trẻ, mèo hoạt động</div>
+                <div><strong>Lợi ích:</strong> Giúp mèo chơi, vui nhộn</div>
+                <div class="price">10,000đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🎀</div>
+            <div class="card-content">
+                <h3>Dây Kéo Lông Vũ</h3>
+                <p><strong>Giá:</strong> 25,000đ</p>
+                <p>Dây kéo với lông vũ đẹp</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Dây kéo có lông vũ màu sắc</div>
+                <div><strong>Chất liệu:</strong> Dây cotton, lông vũ tự nhiên</div>
+                <div><strong>Phù hợp:</strong> Mèo mọi độ tuổi</div>
+                <div><strong>Lợi ích:</strong> Tương tác với chủ nhân, vận động</div>
+                <div class="price">25,000đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">⚙️</div>
+            <div class="card-content">
+                <h3>Cạo Móng Ngang</h3>
+                <p><strong>Giá:</strong> 35,000đ</p>
+                <p>Bảo vệ nội thất nhà</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Cạo móng ngang chịu lực tốt</div>
+                <div><strong>Chất liệu:</strong> Bìa carton, gỗ, sisal</div>
+                <div><strong>Phù hợp:</strong> Mèo mọi độ tuổi</div>
+                <div><strong>Lợi ích:</strong> Cạo móng, stress relief, giữ vệ sinh</div>
+                <div class="price">35,000đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">💡</div>
+            <div class="card-content">
+                <h3>Đồ Chơi Laser</h3>
+                <p><strong>Giá:</strong> 20,000đ</p>
+                <p>Con trỏ laser tương tác</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Bút laser an toàn cho mèo</div>
+                <div><strong>Chất liệu:</strong> Nhựa ABS, laser LED</div>
+                <div><strong>Phù hợp:</strong> Mèo mọi độ tuổi</div>
+                <div><strong>Lợi ích:</strong> Tập thể dục, tương tác với chủ nhân</div>
+                <div class="price">20,000đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🐟</div>
+            <div class="card-content">
+                <h3>Cá Bơi Điện</h3>
+                <p><strong>Giá:</strong> 30,000đ</p>
+                <p>Cá bơi tự động dưới nước</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Cá nhân tạo bơi tự động</div>
+                <div><strong>Chất liệu:</strong> Nhựa TPR, motor điện</div>
+                <div><strong>Phù hợp:</strong> Mèo yêu nước, mèo Bengal</div>
+                <div><strong>Lợi ích:</strong> Kích thích bản năng, vui chơi trong nước</div>
+                <div class="price">30,000đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🏠</div>
+            <div class="card-content">
+                <h3>Nhà Mèo Hình Lều</h3>
+                <p><strong>Giá:</strong> 85,000đ</p>
+                <p>Nơi ở ấm áp cho mèo</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Lều mềm hình dáng dễ thương</div>
+                <div><strong>Chất liệu:</strong> Vải cotton, đệm bông</div>
+                <div><strong>Phù hợp:</strong> Mèo mọi kích cỡ</div>
+                <div><strong>Lợi ích:</strong> Nơi ngủ, trốn nấp, an toàn</div>
+                <div class="price">85,000đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🛏️</div>
+            <div class="card-content">
+                <h3>Đệm Mèo Tròn</h3>
+                <p><strong>Giá:</strong> 45,000đ</p>
+                <p>Giường ấm áp thoải mái</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Giường mèo hình donut đệm dày</div>
+                <div><strong>Chất liệu:</strong> Vải suede, lông bông lót</div>
+                <div><strong>Phù hợp:</strong> Mèo mọi độ tuổi</div>
+                <div><strong>Lợi ích:</strong> Thoải mái, ấm áp, hỗ trợ xương</div>
+                <div class="price">45,000đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🌿</div>
+            <div class="card-content">
+                <h3>Cỏ Mèo Tươi</h3>
+                <p><strong>Giá:</strong> 20,000đ</p>
+                <p>Cỏ an toàn để gặm cắn</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Cỏ mèo sạch tươi</div>
+                <div><strong>Chất liệu:</strong> Cỏ lúa mạch, cỏ lúa mì</div>
+                <div><strong>Phù hợp:</strong> Mèo mọi độ tuổi</div>
+                <div><strong>Lợi ích:</strong> Hỗ trợ tiêu hóa, làm sạch dạ dày</div>
+                <div class="price">20,000đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🎪</div>
+            <div class="card-content">
+                <h3>Tháp Mèo 5 Tầng</h3>
+                <p><strong>Giá:</strong> 150,000đ</p>
+                <p>Tháp leo trèo đa tầng</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Tháp mèo 5 tầng cao cấp</div>
+                <div><strong>Chất liệu:</strong> Gỗ, sisal, vải bông</div>
+                <div><strong>Phù hợp:</strong> Mèo lớn, mèo hoạt động cao</div>
+                <div><strong>Lợi ích:</strong> Leo trèo, quan sát, vận động</div>
+                <div class="price">150,000đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🧲</div>
+            <div class="card-content">
+                <h3>Đồ Chơi Lò Xo</h3>
+                <p><strong>Giá:</strong> 8,000đ</p>
+                <p>Lò xo bóp nhẹ kêu leng keng</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Lò xo kim loại với chuông</div>
+                <div><strong>Chất liệu:</strong> Kim loại, chuông nhỏ</div>
+                <div><strong>Phù hợp:</strong> Mèo mọi độ tuổi</div>
+                <div><strong>Lợi ích:</strong> Rẻ tiền, vui nhộn, kích thích thính giác</div>
+                <div class="price">8,000đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🎁</div>
+            <div class="card-content">
+                <h3>Bộ Đồ Chơi 10 Cái</h3>
+                <p><strong>Giá:</strong> 99,000đ</p>
+                <p>Combo đồ chơi đa tính năng</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Bộ 10 đồ chơi đa dạng</div>
+                <div><strong>Chất liệu:</strong> Vải, nhựa, lông vũ, sisal</div>
+                <div><strong>Phù hợp:</strong> Mèo mọi độ tuổi</div>
+                <div><strong>Lợi ích:</strong> Tiết kiệm, đa dạng chơi</div>
+                <div class="price">99,000đ</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-img">🧤</div>
+            <div class="card-content">
+                <h3>Găng Tay Chơi Mèo</h3>
+                <p><strong>Giá:</strong> 35,000đ</p>
+                <p>Bảo vệ tay khi chơi với mèo</p>
+            </div>
+            <div class="card-info">
+                <div><strong>Mô tả:</strong> Găng tay chơi đặc biệt cho mèo</div>
+                <div><strong>Chất liệu:</strong> Vải cotton, lông vũ</div>
+                <div><strong>Phù hợp:</strong> Chủ nhân mèo</div>
+                <div><strong>Lợi ích:</strong> Bảo vệ tay, tương tác an toàn</div>
+                <div class="price">35,000đ</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('click', function(e) {
+                // Đóng tất cả thẻ khác
+                document.querySelectorAll('.card-info.active').forEach(info => {
+                    if (info !== this.querySelector('.card-info')) {
+                        info.classList.remove('active');
+                    }
+                });
+                
+                // Toggle thẻ hiện tại
+                const cardInfo = this.querySelector('.card-info');
+                cardInfo.classList.toggle('active');
+            });
+        });
+    </script>
+</body>
+</html>
